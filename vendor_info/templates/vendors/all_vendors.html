@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}
+All Vendors - Vendor
+{% endblock title %}
+
+{% block content %}
+
+<section id="all-vendors" class="section">
+    <h2>All Vendors</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Profile</th>
+                <th>Name</th>
+                <th>Shop Type</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+
+        {% for vendor in vendors %}
+        <tbody>
+            <tr>
+                <td><img src=" {{ vendor.image.url }}" alt="vendor" width="50"></td>
+                <td>{{vendor.name}}</td>
+                <td>{{vendor.shop_type}}</td>
+                <td>{{vendor.contact}}</td>
+                <td>
+                    <a href=" {% url 'show_vendor' vendor.id %}" class="btn view">View</a>
+                    <a href="" class="btn edit">Edit</a>
+                    <a href="{% url 'delete_vendor' vendor.id %}" class="btn delete">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+
+        {% endfor %}
+
+
+    </table>
+</section>
+
+{% endblock content %}

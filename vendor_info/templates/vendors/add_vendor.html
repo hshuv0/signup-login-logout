@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Vendor - Vendor
+{% endblock title %}
+
+{% block content %}
+
+<section id="add-vendor" class="section light">
+    <h2>Add Vendor</h2>
+
+    <form class="vendor-form" method="POST"  enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Vendor Name</label>
+            <input type="text" placeholder="Enter vendor name" required name="name">
+        </div>
+
+        <div class="form-group">
+            <label>Shop Type</label>
+            <input type="text" placeholder="e.g. Electronics, Grocery" required name="shop_type">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" placeholder="Enter phone number" required name="contact">
+        </div>
+
+        <div class="form-group">
+            <label>Profile Picture</label>
+            <input type="file" name="image">
+        </div>
+
+        <button type="submit">Add Vendor</button>
+    </form>
+</section>
+
+{% endblock content %}
